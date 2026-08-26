@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WhatsApp Lead Generator</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- =========================================================
+     GENERATOR CARD
+========================================================= -->
+
+<div class="card">
+
+<h1>🇰🇪 WhatsApp Lead Generator</h1>
+
+<p class="subtitle">
+    Create a personalized website offer in seconds.
+</p>
+
+
+<!-- =========================================================
+     INPUTS
+========================================================= -->
+
+<div class="grid">
+
+    <!-- BUSINESS -->
+
+    <div>
+        <label>Business name *</label>
+        <input id="business" placeholder="Mary's Beauty Salon" autocomplete="off">
+        <span class="error" data-error-for="business"></span>
+    </div>
+
+
+    <!-- PHONE -->
+
+    <div>
+        <label>Phone *</label>
+        <input id="phone" placeholder="0712345678" inputmode="tel" autocomplete="off">
+        <span class="error" data-error-for="phone"></span>
+    </div>
+
+
+    <!-- LOCATION -->
+
+    <div>
+        <label>Location</label>
+        <input id="location" placeholder="Thika" autocomplete="off">
+        <span class="error" data-error-for="location"></span>
+    </div>
+
+
+    <!-- TYPE -->
+
+    <div>
+        <label>Business type</label>
+        <select id="type"></select>
+        <span class="error" data-error-for="type"></span>
+    </div>
+
+
+    <!-- REVIEWS -->
+
+    <div>
+        <label>Google reviews</label>
+        <input id="reviews" type="number" min="0" placeholder="87">
+        <span class="error" data-error-for="reviews"></span>
+    </div>
+
+
+    <!-- WEBSITE -->
+
+    <div>
+        <label>Website</label>
+        <select id="website"></select>
+        <span class="error" data-error-for="website"></span>
+    </div>
+
+</div>
+
+
+<button id="generateBtn" class="generate">
+    Generate Message
+</button>
+
+
+<!-- =========================================================
+     RESULT
+========================================================= -->
+
+<div id="result" class="result hidden">
+
+    <div class="result-head">
+        <label>Generated message</label>
+        <button id="regenerateBtn" class="link-btn" type="button">Regenerate</button>
+    </div>
+
+    <textarea id="message"></textarea>
+
+    <div id="dupeWarning" class="warning hidden"></div>
+
+    <div class="actions-row">
+
+        <button id="copyBtn" class="copy">
+            📋 Copy Message
+        </button>
+
+        <a id="whatsapp" class="whatsapp" href="#">
+            🟢 Open WhatsApp
+        </a>
+
+    </div>
+
+    <div id="status" class="status"></div>
+
+</div>
+
+</div><!-- /generator card -->
+
+
+<!-- =========================================================
+     SETTINGS CARD
+========================================================= -->
+
+<div class="card">
+
+<details id="settings">
+
+    <summary>⚙️ Message settings &amp; templates</summary>
+
+    <p class="hint">
+        These are baked into every generated message.
+    </p>
+
+    <div class="grid">
+
+        <div>
+            <label>Offer price</label>
+            <input id="price" type="number" min="0" step="100" placeholder="1500">
+            <span class="error" data-error-for="price"></span>
+        </div>
+
+        <div>
+            <label>Currency label</label>
+            <select id="currency">
+                <option value="KSh">KSh</option>
+                <option value="$">$</option>
+                <option value="€">€</option>
+                <option value="£">£</option>
+                <option value="">None</option>
+            </select>
+            <span class="error" data-error-for="currency"></span>
+        </div>
+
+        <div>
+            <label>Template tone</label>
+            <select id="tone">
+                <option value="friendly">Friendly</option>
+                <option value="professional">Professional</option>
+                <option value="direct">Direct</option>
+            </select>
+            <span class="error" data-error-for="tone"></span>
+        </div>
+
+        <div>
+            <label>Your name (sign-off)</label>
+            <input id="senderName" placeholder="Kevin" autocomplete="off">
+            <span class="error" data-error-for="senderName"></span>
+        </div>
+
+    </div>
+
+</details>
+
+</div><!-- /settings card -->
+
+
+<!-- =========================================================
+     HISTORY CARD
+========================================================= -->
+
+<div class="card">
+
+<details id="historyCard">
+
+    <summary>
+        📁 Lead history <span id="leadCount" class="count-badge">0</span>
+    </summary>
+
+    <p class="hint">
+        Leads are saved automatically when you open WhatsApp or copy a message,
+        so you never contact the same business twice.
+    </p>
+
+    <ul id="historyList" class="history-list"></ul>
+
+    <div id="emptyHistory" class="empty-note hidden">
+        No leads yet — generate your first message above.
+    </div>
+
+    <div class="actions-row">
+
+        <button id="exportCsvBtn" class="copy">
+            ⬇️ Export CSV
+        </button>
+
+        <button id="clearHistoryBtn" class="danger">
+            🗑 Clear history
+        </button>
+
+    </div>
+
+</details>
+
+</div><!-- /history card -->
+
+<p class="footer-note">
+    Pair this with the Chrome extension to generate these messages
+    straight from Google Maps listings.
+</p>
+
+</div><!-- /container -->
+
+
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

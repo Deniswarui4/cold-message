@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 300px;
+    font-family: Roboto, Arial, sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.wrap {
+    padding: 16px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    margin-bottom: 12px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.sub {
+    color: #6b7280;
+    font-size: 11.5px;
+    margin: 2px 0 12px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #374151;
+    margin: 10px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px 9px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+    font-family: inherit;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.save { background: #111827; color: #fff; }
+.clear { background: #fee2e2; color: #b91c1c; }
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: #25d366;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+#status {
+    text-align: center;
+    color: #059669;
+    font-size: 12px;
+    min-height: 15px;
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<div class="card">
+
+<h1>💬 Maps Lead Messenger</h1>
+<p class="sub">Open a business on Google Maps, then hit "Message".</p>
+
+<div class="stats">
+    <div class="stat-num" id="leadCount">0</div>
+    <div class="stat-label">leads messaged from Maps on this device</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<label>Offer price</label>
+<input id="price" type="number" min="0" step="100">
+
+<div class="row">
+
+    <div>
+        <label>Currency</label>
+        <select id="currency">
+            <option value="KSh">KSh</option>
+            <option value="$">$</option>
+            <option value="€">€</option>
+            <option value="£">£</option>
+            <option value="">None</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Tone</label>
+        <select id="tone">
+            <option value="friendly">Friendly</option>
+            <option value="professional">Professional</option>
+            <option value="direct">Direct</option>
+        </select>
+    </div>
+
+</div>
+
+<label>Your name (sign-off)</label>
+<input id="senderName" placeholder="Kevin">
+
+<button id="saveBtn" class="save">Save settings</button>
+<button id="clearBtn" class="clear">Clear saved leads</button>
+
+<div id="status"></div>
+
+</div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

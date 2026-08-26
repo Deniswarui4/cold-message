@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "Maps Lead Messenger",
+    "version": "1.0.1",
+    "description": "Adds a 'Message this lead' button on Google Maps business listings and generates a personalized WhatsApp cold message.",
+    "permissions": ["storage", "clipboardWrite"],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Maps Lead Messenger"
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.google.com/maps*",
+                "https://www.google.co.ke/maps*",
+                "https://maps.google.com/*"
+            ],
+            "js": ["core.js", "content.js"],
+            "run_at": "document_idle"
+        }
+    ]
+}
